@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yun</title>
+<meta name="description" content="yun — 像云一样，轻盈地开始。">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%237dd3fc'/%3E%3Cstop offset='1' stop-color='%23a78bfa'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='url(%23g)'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#05060b;
+    --ink:#f4f6fb;
+    --dim:rgba(226,232,240,.62);
+    --sky:#7dd3fc;
+    --violet:#a78bfa;
+    --mx:50%;
+    --my:38%;
+  }
+
+  *{box-sizing:border-box}
+
+  html,body{height:100%}
+
+  body{
+    margin:0;
+    display:grid;
+    place-items:center;
+    padding:32px;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",
+               "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+    overflow:hidden;
+    isolation:isolate;
+  }
+
+  /* ---------- ambient background ---------- */
+  .aurora{
+    position:fixed;
+    inset:-25%;
+    z-index:-3;
+    filter:blur(88px) saturate(135%);
+    opacity:.68;
+  }
+  .aurora i{
+    position:absolute;
+    display:block;
+    border-radius:50%;
+    mix-blend-mode:screen;
+    animation:drift var(--d,26s) ease-in-out infinite alternate;
+  }
+  .aurora .a1{width:52vmax;height:52vmax;left:-6%;top:-14%;background:radial-gradient(circle at 32% 32%,rgba(79,70,229,.95),transparent 66%);--d:29s}
+  .aurora .a2{width:44vmax;height:44vmax;right:-8%;top:2%;background:radial-gradient(circle at 60% 40%,rgba(34,211,238,.78),transparent 66%);--d:34s;animation-delay:-9s}
+  .aurora .a3{width:47vmax;height:47vmax;left:16%;bottom:-24%;background:radial-gradient(circle at 50% 50%,rgba(192,38,211,.7),transparent 66%);--d:38s;animation-delay:-17s}
+
+  @keyframes drift{
+    0%  {transform:translate3d(0,0,0) scale(1)}
+    50% {transform:translate3d(6vw,-4vh,0) scale(1.12)}
+    100%{transform:translate3d(-5vw,5vh,0) scale(.94)}
+  }
+
+  /* pointer spotlight */
+  .spot{
+    position:fixed;
+    inset:0;
+    z-index:-2;
+    pointer-events:none;
+    background:radial-gradient(560px circle at var(--mx) var(--my),
+               rgba(125,211,252,.13),transparent 68%);
+    transition:background .28s linear;
+  }
+
+  /* fine grain + vignette so the gradients don't band */
+  .grain{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    pointer-events:none;
+    opacity:.05;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .grain::after{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:radial-gradient(120% 100% at 50% 45%,transparent 42%,rgba(0,0,0,.72));
+  }
+
+  /* ---------- glass card ---------- */
+  .card{
+    position:relative;
+    padding:clamp(44px,6.5vw,84px) clamp(38px,8vw,110px);
+    border-radius:30px;
+    text-align:center;
+    background:linear-gradient(158deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 62%,rgba(255,255,255,.055));
+    backdrop-filter:blur(26px) saturate(150%);
+    -webkit-backdrop-filter:blur(26px) saturate(150%);
+    border:1px solid rgba(255,255,255,.13);
+    box-shadow:
+      0 44px 130px -34px rgba(0,0,0,.85),
+      0 0 0 1px rgba(125,211,252,.05),
+      inset 0 1px 0 rgba(255,255,255,.26);
+    animation:rise 1.05s cubic-bezier(.16,.9,.24,1) both;
+  }
+  /* specular sheen across the top edge */
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    border-radius:inherit;
+    pointer-events:none;
+    background:radial-gradient(80% 120% at 14% -10%,rgba(255,255,255,.2),transparent 52%);
+  }
+
+  @keyframes rise{
+    from{opacity:0;transform:translateY(26px) scale(.97)}
+    to  {opacity:1;transform:none}
+  }
+
+  /* ---------- logo ---------- */
+  .mark{
+    width:clamp(40px,5vw,54px);
+    height:auto;
+    margin-bottom:22px;
+    filter:drop-shadow(0 6px 22px rgba(125,211,252,.45));
+    animation:rise 1s .12s cubic-bezier(.16,.9,.24,1) both;
+  }
+
+  h1{
+    margin:0;
+    font-size:clamp(60px,12vw,124px);
+    font-weight:650;
+    letter-spacing:-.045em;
+    line-height:.92;
+    background:linear-gradient(104deg,#fff 8%,var(--sky) 38%,var(--violet) 62%,#fff 92%);
+    background-size:220% 100%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    animation:
+      rise 1s .16s cubic-bezier(.16,.9,.24,1) both,
+      sweep 9s 1.2s ease-in-out infinite;
+  }
+
+  @keyframes sweep{
+    0%,100%{background-position:0% 0}
+    50%    {background-position:100% 0}
+  }
+
+  .rule{
+    width:52px;
+    height:1px;
+    margin:26px auto 22px;
+    border:0;
+    background:linear-gradient(90deg,transparent,rgba(125,211,252,.75),transparent);
+    animation:rise 1s .26s cubic-bezier(.16,.9,.24,1) both;
+  }
+
+  p{
+    margin:0;
+    font-size:clamp(15px,1.45vw,18px);
+    font-weight:350;
+    letter-spacing:.16em;
+    color:var(--dim);
+    animation:rise 1s .32s cubic-bezier(.16,.9,.24,1) both;
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    .aurora i{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="aurora" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i></div>
+<div class="spot" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<main class="card">
+  <svg class="mark" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="c" x1="8" y1="14" x2="40" y2="36" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#7dd3fc"/><stop offset="1" stop-color="#a78bfa"/>
+      </linearGradient>
+    </defs>
+    <path d="M16.5 34.5h16a5.75 5.75 0 0 0 .9-11.43A8.9 8.9 0 0 0 17.2 19.9a5.75 5.75 0 0 0-.7 14.6Z"
+          fill="url(#c)" opacity=".95"/>
+    <path d="M16.5 34.5h16a5.75 5.75 0 0 0 .9-11.43A8.9 8.9 0 0 0 17.2 19.9a5.75 5.75 0 0 0-.7 14.6Z"
+          stroke="rgba(255,255,255,.55)" stroke-width="1.1" stroke-linejoin="round"/>
+  </svg>
+
+  <h1>yun</h1>
+  <hr class="rule">
+  <p>像云一样，轻盈地开始</p>
+</main>
+
+<script>
+  addEventListener('pointermove',function(e){
+    document.documentElement.style.setProperty('--mx',e.clientX+'px');
+    document.documentElement.style.setProperty('--my',e.clientY+'px');
+  },{passive:true});
+</script>
+
+</body>
+</html>
