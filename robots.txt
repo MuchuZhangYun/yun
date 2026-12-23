@@ -1,0 +1,16 @@
+# yun · 机器人策略
+# 这份文件是公开的，任何人查看源码或访问 /robots.txt 都能看到。
+# 收录范围由站点自己决定，而站点不记得所有事情。
+
+User-agent: *
+Allow: /$
+Allow: /index.html
+Allow: /docs/
+Disallow: /hidden/
+Disallow: /archive/
+Disallow: /chapters/
+Disallow: /*.json$
+Disallow: /*.fit$
+
+# 运维备注（2026-11-15）：1502 那个账号的分享目录已按工单 A-1114 要求冻结，
+# 历史快照仍在保留期内，不对外索引。客服口径：目录"不存在"，不要说"已删除"。

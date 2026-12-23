@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · 链接失效 · yun</title>
+<meta name="description" content="该共享链接不存在或目录已被删除。">
+<meta name="theme-color" content="#05060b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/theme.css">
+<script defer src="assets/engine.js"></script>
+</head>
+
+<!-- 错误页也是案卷的一部分（4.2 的 L4）。
+     这一页要教会玩家一件事：站点对"不存在"和"曾经存在"是分开的两种语气。
+     真正找不到的东西，从来不会显示 404，它显示的是"已删除 · 快照保留期内可导出"。 -->
+
+<body class="page-center" data-spotlight data-page="404">
+
+<div class="wf-bg" aria-hidden="true"><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+<div class="wf-spot" aria-hidden="true"></div>
+<div class="wf-grain" aria-hidden="true"></div>
+
+<main class="wf-top">
+  <section class="wf-card wf-card-404">
+    <p class="wf-kicker">yun · 404</p>
+    <h1 class="wf-h1">这个链接不存在</h1>
+    <p class="wf-meta">它要么从来没有过，要么已经被删掉，并且快照也过期了。</p>
+
+    <p>需要说明的是：<strong>被删除的共享目录不会走到这一页。</strong>
+       目录被删除后，云盘仍然会把它最后一次同步的清单保留 90 天，
+       访问时会显示「已删除 · 快照保留期内」，而不是 404。</p>
+
+    <p>所以如果你是从地址栏直接敲进来、看见了这一页——
+       这个路径确实不在目录树里，也不在任何一份 sitemap 里。
+       有些东西需要按名字去找，而不是按链接去点。</p>
+
+    <div class="wf-nav">
+      <a href="index.html">回到分享目录</a>
+      <a href="docs/version.html">版本与时间戳说明</a>
+    </div>
+  </section>
+</main>
+
+<script>
+/* L5 的第二处：这个站点对"路径"这件事本身很在意 */
+(function () {
+  var p = location.pathname || '/';
+  console.log('[yun] 404 · 未登记的路径：' + p);
+  console.log('[yun] 提示：本站的公开页面都挂在 index.html 的目录树里；'
+    + '不在树里的路径需要你知道它的名字。');
+})();
+</script>
+
+</body>
+</html>

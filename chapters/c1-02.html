@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本快照 · yun</title>
+<meta name="description" content="yun 云盘版本快照：被删除目录的历史版本，含客户端时间与服务端接收时间。">
+<meta name="theme-color" content="#05060b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/engine.js"></script>
+</head>
+
+<!-- 卷一 · 遗物 / 02。本案最重要的一页。
+     这里给出"客户端时间 / 服务端接收时间"两列并排，但不给差值列——
+     40 分钟要玩家自己做减法（4.2 的 L6：跨页拼合）。
+     health-20261114.json 的 23:31 是 T-08，也是全案唯一的生理时间锚点。 -->
+
+<body class="page-doc" data-hud="on" data-page="c1-02" data-spotlight>
+
+<div class="wf-bg" aria-hidden="true"><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+<div class="wf-spot" aria-hidden="true"></div>
+<div class="wf-grain" aria-hidden="true"></div>
+
+<main class="wf-top wf-doc">
+  <section class="wf-card">
+
+    <p class="wf-crumb"><a href="../index.html">yun</a> / 共享目录 / <span>版本快照</span></p>
+
+    <p class="wf-kicker">yun 云盘 · 导出版本快照</p>
+    <h1 class="wf-h1">「（无标题）」· 删除前的最后三个版本</h1>
+    <p class="wf-meta">该目录已于 2026-11-15 06:40 删除 · 快照在保留期内仍可导出 · 共 4 项</p>
+
+    <p>委托人说她"删光了云盘里的东西"。她说对了一半：目录确实没了，
+       但云盘把删除之前那一刻的清单原样留着，而且比同步日志多一列——
+       <strong>服务端接收时间</strong>。两列并排放着，这一页就只干这一件事。</p>
+
+    <table class="wf-log">
+      <thead>
+        <tr><th>文件</th><th>设备</th><th>客户端时间</th><th>服务端接收</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="wrap">证据目录.zip</td><td>iPad</td><td>17:42</td><td>17:42</td></tr>
+        <tr><td class="wrap">notes/核对清单.md</td><td>sw-iPhone11</td><td>19:30</td><td>19:30</td></tr>
+        <tr class="is-key"><td class="wrap">notes/深夜核对.md</td><td>sw-iPhone11</td><td>23:52</td><td>00:32</td></tr>
+        <tr><td class="wrap">health/2026-11-14.json</td><td>平板（手环中转）</td><td>23:31</td><td>23:31</td></tr>
+      </tbody>
+    </table>
+
+    <button class="wf-clue" data-clue="T-04">归档：被删掉的目录仍保留 90 天快照</button>
+    <button class="wf-clue" data-clue="T-09">归档：深夜核对.md 的客户端 23:52 与服务端 00:32 对不上</button>
+
+    <div class="wf-note">
+      顺带一提，这台 <code>sw-iPhone11</code> 在同一天 19:30 那次上传，
+      两列时间是完全一致的。同一台设备、同一个晚上，前面分秒不差，
+      后面差了一整段——这件事本身就是一个结论。
+    </div>
+
+    <h2 class="wf-h2">notes/深夜核对.md（v3 · 最后版本）</h2>
+    <div class="wf-file">
+      <div class="wf-file-head"><b>notes/深夜核对.md</b><span>1.2 KB · 23:52</span></div>
+      <div class="wf-file-body">- [x] 样本集 diff 全部核完，云上那份不该还在
+- [x] 3/4 份已经回到该在的位置
+- [ ] 剩下那一份要当面向周恒要 —— 他十月说"这些数据没人会看"的那份
+- [ ] 顺带问他，10 月那笔是不是走公司账
+
+已核对到 <em>build 1115-0021</em>，剩下的明早继续。</div>
+    </div>
+
+    <p>这份笔记看起来就是她日常深夜核对的样子，直到你去翻
+       <a href="../docs/ci.html">构建号规则</a>：<code>1115-0021</code> 这个号
+       里嵌着它自己的诞生时刻。</p>
+
+    <h2 class="wf-h2">health/2026-11-14.json（v3 · 最后版本）</h2>
+    <div class="wf-file">
+      <div class="wf-file-head"><b>health/2026-11-14.json</b><span>设备 sw-band2 · 当日首个文件</span></div>
+      <div class="wf-file-body">{ "device": "sw-band2", "tz": "UTC+8",
+  "first_wear": "11-14 15:20",
+  "samples": [
+    { "t": "23:22", "hr": 82,  "state": "awake" },
+    { "t": "23:26", "hr": 96,  "state": "awake" },
+    { "t": "23:29", "hr": 104, "state": "awake" },
+    { "t": "23:31", "hr": 118, "state": "awake" }
+  ],
+  "after_last_sample": null,
+  "synced_via": "home-tablet", "synced_at": "23:31" }</div>
+    </div>
+
+    <p>23:31 之后一个采样都没有。让一只戴在手上的表停止采样只有两种可能：
+       被摘下来，或者离开家里那张网关的覆盖范围。是哪一种，得去问设备。</p>
+
+    <button class="wf-clue" data-clue="T-08">归档：心率最后一条停在 23:31，服务端同一分钟收到</button>
+
+    <div class="wf-note">
+      对照关系留给你自己排：这块表在 23:31 之后无采样，而这个账号的
+      客户端时间 23:52 还在写笔记。要同时成立，得先决定你相信哪一台设备的时钟。
+    </div>
+
+    <h2 class="wf-h2">往下查</h2>
+    <p class="wf-next">
+      <a href="c1-01.html">回同步日志</a> ·
+      <a href="c1-03.html" data-require="T-08" data-lockhint="先归档 23:31 那条心率记录">
+        她那个邮箱里 11-14 的定时邮件</a>
+    </p>
+
+    <div class="wf-nav">
+      <a href="../docs/version.html">为什么会有两列时间</a>
+      <a href="../index.html">回到分享目录</a>
+    </div>
+
+  </section>
+</main>
+
+</body>
+</html>

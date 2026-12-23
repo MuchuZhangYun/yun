@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>同步日志 · yun</title>
+<meta name="description" content="yun 云盘同步日志">
+<meta name="theme-color" content="#05060b">
+<meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/engine.js"></script>
+</head>
+
+<!-- 卷一 · 遗物 / 01。M1 定稿：本页故意只有"客户端时间"一列，
+     服务端接收时间要等到 c1-02 的版本快照视图才看得见——这是破绽 A 的一半。
+     证物柜口令门不在这里（原 M0 验证区），已按计划挪到卷三 c3-02。 -->
+
+<body class="page-doc" data-hud="on" data-page="c1-01" data-spotlight>
+
+<div class="wf-bg" aria-hidden="true"><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+<div class="wf-spot" aria-hidden="true"></div>
+<div class="wf-grain" aria-hidden="true"></div>
+
+<main class="wf-top wf-doc">
+  <section class="wf-card">
+
+    <p class="wf-crumb"><a href="../index.html">yun</a> / 共享目录 / <span>同步日志</span></p>
+
+    <p class="wf-kicker">yun 云盘 · 账号 sw****@mail.com</p>
+    <h1 class="wf-h1">同步日志</h1>
+    <p class="wf-meta">共享目录「（无标题）」· 时间均为设备本地时间 · 保留最近 200 条</p>
+
+    <p>委托人给我的只有一句话：「她死前六个小时删光了云盘里的东西。」
+       可这份日志第一条就告诉我，她那天根本没带自己的手机——
+       宋晚的主力 iPhone 在 11 月 14 日 14:20 就送进了维修点，
+       于是整份记录里看不到她随身设备的痕迹，只有家里那台旧 iPhone 和一台 iPad
+       在替她跟云端说话。</p>
+
+    <h2 class="wf-h2">11-14 至 11-15</h2>
+    <table class="wf-log">
+      <thead>
+        <tr><th>客户端时间</th><th>设备</th><th>操作</th><th>路径</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>08:12</td><td>iPad</td><td>下载</td><td class="wrap">/notes/周报草稿.md</td></tr>
+        <tr><td>17:42</td><td>iPad</td><td>删除</td><td class="wrap">/（无标题）/证据目录.zip</td></tr>
+        <tr><td>19:30</td><td>sw-iPhone11</td><td>上传</td><td class="wrap">/notes/核对清单.md</td></tr>
+        <tr><td>20:36</td><td>iPad</td><td>同步</td><td class="wrap">/health/2026-11-14.fit</td></tr>
+        <tr class="is-key"><td>23:52</td><td>sw-iPhone11</td><td>新建</td><td class="wrap">/notes/深夜核对.md</td></tr>
+      </tbody>
+    </table>
+
+    <p>23:52 那条是整份日志里最晚的一次「她本人设备」写入。
+       警方 11 月 15 日上午到场，看见的就是这一行——一个在深夜还在整理核对清单的人，
+       不太像会在同一个晚上从自家阳台摔下去。意外坠楼的结论，
+       唯一的数字支点就压在这行上。</p>
+
+    <button class="wf-clue" data-clue="T-03">归档：23:52 深夜核对.md 这条记录</button>
+
+    <div class="wf-note">
+      两点值得记住。第一，17:42 那个被删掉的 <code>证据目录.zip</code>
+      在 23:52 之后没有任何恢复记录——删它的人是认真的。第二，
+      <a href="../docs/version.html">云盘的口径说明</a>写得很清楚：
+      这份日志只显示设备自己报上来的时间。同一次操作，服务端还记了另一个时间，
+      要进入「导出版本快照」视图才看得见。
+    </div>
+
+    <h2 class="wf-h2">往下查</h2>
+    <p class="wf-next">
+      <a href="../index.html">返回分享目录</a> ·
+      <a href="c1-02.html" data-require="T-03" data-lockhint="先归档 23:52 那条记录">
+        查看该文件夹的版本快照</a>
+    </p>
+
+    <div class="wf-nav">
+      <a href="../docs/version.html">版本与时间戳说明</a>
+      <a href="../docs/ci.html">那个目录的构建号是哪来的</a>
+    </div>
+
+  </section>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>版本与时间戳 · yun 帮助</title>
+<meta name="description" content="yun 云盘的版本历史保留策略，以及客户端时间与服务端接收时间的口径说明。">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='%237dd3fc'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/engine.js"></script>
+</head>
+
+<!-- 内部备注（编辑用，别删）：本页是「导出版本快照」的唯一口径来源。
+     客服话术里管服务端接收时间叫"落地时间"，导出列名仍是 received_at。
+     工单引用示例：见 hidden/ 目录，未公开。 -->
+
+<body class="page-doc" data-hud="on" data-page="docs-version" data-spotlight>
+
+<div class="wf-bg" aria-hidden="true"><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+<div class="wf-spot" aria-hidden="true"></div>
+<div class="wf-grain" aria-hidden="true"></div>
+
+<main class="wf-top wf-doc">
+  <section class="wf-card">
+
+    <p class="wf-crumb"><a href="../index.html">yun</a> / 帮助 / <span>存储与版本</span></p>
+
+    <p class="wf-kicker">帮助文档 · 存储</p>
+    <h1 class="wf-h1">版本与时间戳</h1>
+    <p class="wf-meta">适用于 yun 云盘 3.2 及以上 · 文档更新于 2026-09-30</p>
+
+    <p>yun 为每个文件保留历史版本。共享目录被改名、被移走、甚至被整个删掉，
+       只要还在保留期内，都能从父目录的历史里翻出来。这一页说明两件事：
+       <strong>保留多久</strong>，以及页面上那些时间<strong>分别是谁的时钟</strong>。</p>
+
+    <h2 class="wf-h2">保留策略</h2>
+    <table class="wf-log">
+      <thead>
+        <tr><th>方案</th><th>版本历史</th><th>回收站</th><th>删除的目录</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>免费版</td><td>7 天</td><td>7 天</td><td>不保留</td></tr>
+        <tr><td>专业版</td><td>30 天</td><td>30 天</td><td>保留至快照过期</td></tr>
+        <tr class="is-key"><td>无限存储版</td><td>90 天</td><td>90 天</td><td>保留至快照过期</td></tr>
+      </tbody>
+    </table>
+    <p>「保留至快照过期」的意思是：即使这个目录已经不在目录树里了，
+       它被删之前那一次同步仍然会在父目录的版本快照里留下完整文件清单，
+       清单里每个文件都可以单独展开成历史版本。</p>
+
+    <button class="wf-clue" data-clue="T-02">归档：版本快照保留 90 天，删掉的目录也在里面</button>
+
+    <h2 class="wf-h2">两套时间，别混着看</h2>
+    <p>每一次文件操作都会记两个时间。这两个数字经常不一样，这不是 bug，
+       是因为它们来自两台不同的时钟。</p>
+
+    <div class="wf-file">
+      <div class="wf-file-head"><b>字段说明</b><span>sync_event</span></div>
+      <div class="wf-file-body">client_time     客户端时间   由设备自己在写入那一刻报上来
+received_at     服务端接收时间 由 yun 服务器在收到请求那一刻记录</div>
+    </div>
+
+    <p><strong>客户端时间取决于设备时钟。</strong>用户把手机时间往回调一小时，
+       这台设备上传的文件就会写着早一小时的 client_time。云盘不会去修正它，
+       因为它同时承担了"用户看到的时间"这一显示职责。</p>
+
+    <p><strong>服务端接收时间以服务端时钟记录，不受设备时钟影响。</strong>
+       两条时间不可能彼此伪造：改动设备时钟只会让 client_time 和 received_at
+       拉开差距，差距本身就是证据。</p>
+
+    <div class="wf-note">
+      同步日志（<a href="../chapters/c1-01.html">yun 网页端 · 同步日志</a>）只显示
+      <em>客户端时间</em>一列，便于和普通客户端界面保持一致。要看两列并排的对比，
+      需要在共享目录页进入<strong>「导出版本快照」</strong>视图：快照表会同时给出
+      client_time 与 received_at，并对差值不为零的行做标记。
+    </div>
+
+    <h2 class="wf-h2">健康数据文件</h2>
+    <p>来自手环、手表的 <code>.fit</code> 与 <code>.json</code> 健康文件按普通文件处理，
+       同样有历史版本。文件内部的时间戳由设备写入（属于客户端时间范畴），
+       而它出现在云盘里的时间由服务端记录。若两者矛盾，以 received_at 为准。</p>
+
+    <h2 class="wf-h2">常见问题</h2>
+    <p><strong>问：我能凭这两列时间判断有没有人造过记录吗？</strong><br>
+       答：能判断"有一条记录的设备时钟与服务器不一致"。至于为什么不一致——设备故障、
+       跨时区、还是有人手动改表——云盘不做结论，这不在产品职责范围内。</p>
+    <p><strong>问：快照能导出给第三方吗？</strong><br>
+       答：可以，导出的 CSV 保留全部两列时间。司法用途一般建议直接申请平台的
+       官方记录调取函，导出件只作参考。</p>
+
+    <div class="wf-nav">
+      <a href="../chapters/c1-01.html">← 同步日志</a>
+      <a href="ci.html">构建号是怎么编的 →</a>
+      <a href="../index.html">回到分享目录</a>
+    </div>
+
+  </section>
+</main>
+
+</body>
+</html>

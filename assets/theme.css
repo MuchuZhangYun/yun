@@ -1,0 +1,348 @@
+/* yun · 全站共用视觉层
+ *
+ * 这一份同时供 index.html 与所有游戏页使用，改这里等于改全站——不要在任何页面里
+ * 再写一遍背景或玻璃卡，否则两边会漂移（4.6 自检最烦这种事）。
+ *
+ * 页面骨架由 body 上的类决定：
+ *   .page-center  单卡居中，不滚动。首页、结局页用
+ *   .page-doc     长内容，可滚动，居中定宽。案卷 / 日志 / 帮助文档用
+ * 剧情文本类样式一律 wf- 前缀，机制类（锁、证据、口令门、HUD）一律 yun- 前缀。
+ */
+
+:root{
+  --bg:#05060b;
+  --ink:#f4f6fb;
+  --dim:rgba(226,232,240,.62);
+  --sky:#7dd3fc;
+  --violet:#a78bfa;
+  --line:rgba(255,255,255,.1);
+  --mx:50%;
+  --my:38%;
+}
+
+*{box-sizing:border-box}
+
+html{height:100%}
+
+body{
+  margin:0;
+  min-height:100%;
+  padding:32px;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Inter","SF Pro Display",system-ui,-apple-system,"Segoe UI",
+             "PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- 背景层 ----------
+   三层都用负 z-index：body 的背景会被传播到画布、垫在最底下，所以不会被盖住 */
+.wf-bg{position:fixed;inset:0;z-index:-3;pointer-events:none}
+.wf-bg i{position:absolute;border-radius:50%;mix-blend-mode:screen}
+.wf-bg .i1{width:52vmax;height:52vmax;left:6%;top:-14%;
+  background:radial-gradient(circle at 32% 32%,rgba(79,70,229,.95),transparent 66%);
+  animation:drift 29s ease-in-out infinite alternate}
+.wf-bg .i2{width:44vmax;height:44vmax;right:2%;top:6%;
+  background:radial-gradient(circle at 60% 40%,rgba(34,211,238,.78),transparent 66%);
+  animation:drift 34s -9s ease-in-out infinite alternate}
+.wf-bg .i3{width:47vmax;height:47vmax;left:22%;bottom:-24%;
+  background:radial-gradient(circle at 50% 50%,rgba(192,38,211,.7),transparent 66%);
+  animation:drift 38s -17s ease-in-out infinite alternate}
+
+@keyframes drift{
+  0%  {transform:translate3d(0,0,0) scale(1)}
+  50% {transform:translate3d(6vw,-4vh,0) scale(1.12)}
+  100%{transform:translate3d(-5vw,5vh,0) scale(.94)}
+}
+
+.wf-spot{position:fixed;inset:0;z-index:-2;
+  background:radial-gradient(560px circle at var(--mx) var(--my),
+             rgba(125,211,252,.13),transparent 68%);
+  transition:background .28s linear}
+
+.wf-grain{position:fixed;inset:0;z-index:-1;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wf-grain::after{content:"";position:absolute;inset:0;
+  background:radial-gradient(120% 100% at 50% 45%,transparent 42%,rgba(0,0,0,.72))}
+
+.wf-top{position:relative}
+
+/* ---------- 玻璃卡 ---------- */
+.wf-card{
+  position:relative;
+  border-radius:30px;
+  background:linear-gradient(158deg,rgba(255,255,255,.1),rgba(255,255,255,.025) 62%,rgba(255,255,255,.055));
+  backdrop-filter:blur(26px) saturate(150%);
+  -webkit-backdrop-filter:blur(26px) saturate(150%);
+  border:1px solid rgba(255,255,255,.13);
+  box-shadow:
+    0 44px 130px -34px rgba(0,0,0,.85),
+    0 0 0 1px rgba(125,211,252,.05),
+    inset 0 1px 0 rgba(255,255,255,.26);
+  animation:rise 1.05s cubic-bezier(.16,.9,.24,1) both;
+}
+.wf-card::before{content:"";position:absolute;inset:0;border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(80% 120% at 14% -10%,rgba(255,255,255,.2),transparent 52%)}
+
+@keyframes rise{
+  from{opacity:0;transform:translateY(26px) scale(.97)}
+  to  {opacity:1;transform:none}
+}
+
+/* ---------- 首页骨架（.page-center） ----------
+   M1 起首页多了分享目录一行，改成 flex + margin:auto：内容变高时可以滚且不会把
+   卡片顶部顶出视口（grid + place-items:center 在内容超高时上半截够不着）。 */
+body.page-center{
+  height:100%;
+  display:flex;
+  overflow:auto;
+}
+body.page-center .wf-card{margin:auto}
+body.page-center .wf-bg{inset:-25%;filter:blur(88px) saturate(135%);opacity:.68}
+
+body.page-center .wf-card{
+  padding:clamp(44px,6.5vw,84px) clamp(38px,8vw,110px);
+  text-align:center;
+}
+
+.wf-mark{width:clamp(40px,5vw,54px);height:auto;margin-bottom:22px;
+  filter:drop-shadow(0 6px 22px rgba(125,211,252,.45));
+  animation:rise 1s .12s cubic-bezier(.16,.9,.24,1) both}
+
+.wf-logo{
+  margin:0;
+  font-size:clamp(60px,12vw,124px);
+  font-weight:650;
+  letter-spacing:-.045em;
+  line-height:.92;
+  background:linear-gradient(104deg,#fff 8%,var(--sky) 38%,var(--violet) 62%,#fff 92%);
+  background-size:220% 100%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  animation:rise 1s .16s cubic-bezier(.16,.9,.24,1) both,
+           sweep 9s 1.2s ease-in-out infinite;
+}
+@keyframes sweep{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+
+.wf-rule{width:52px;height:1px;margin:26px auto 22px;border:0;
+  background:linear-gradient(90deg,transparent,rgba(125,211,252,.75),transparent);
+  animation:rise 1s .26s cubic-bezier(.16,.9,.24,1) both}
+
+.wf-tag{margin:0;font-size:clamp(15px,1.45vw,18px);font-weight:350;
+  letter-spacing:.16em;color:var(--dim);
+  animation:rise 1s .32s cubic-bezier(.16,.9,.24,1) both}
+
+/* ---------- 首页分享目录（M1 · R2） ----------
+   入口必须是"看得见但很淡"，不能靠 hover 才出现：手机没有 hover，
+   而看不见的人会以为自己已经穷尽了这一页。淡，但一直在。 */
+.wf-share{margin:36px auto 0;max-width:420px;text-align:left;
+  animation:rise 1s .42s cubic-bezier(.16,.9,.24,1) both}
+.wf-share-row{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:16px;
+  text-decoration:none;color:rgba(226,232,240,.46);
+  border:1px solid rgba(255,255,255,.07);background:rgba(255,255,255,.02);
+  transition:color .22s,border-color .22s,background .22s}
+.wf-share-row:hover,.wf-share-row:focus-visible{color:var(--ink);
+  border-color:rgba(125,211,252,.42);background:rgba(125,211,252,.07)}
+.wf-share-row:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wf-folder{width:18px;height:18px;flex:none;fill:rgba(125,211,252,.55)}
+.wf-share-name{font-size:15px;letter-spacing:.02em}
+.wf-share-tag{margin-left:auto;padding:3px 9px;border-radius:999px;font-size:10.5px;
+  letter-spacing:.1em;color:rgba(167,139,250,.85);border:1px solid rgba(167,139,250,.3)}
+.wf-share-meta{margin:11px 2px 0;text-align:center;font-size:11.5px;letter-spacing:.05em;
+  color:rgba(226,232,240,.36)}
+.wf-share-meta a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.wf-share-meta a:hover{color:var(--sky)}
+.wf-foot{margin:26px 0 0;text-align:center;font-size:11px;letter-spacing:.06em;
+  color:rgba(226,232,240,.26)}
+.wf-foot a{color:inherit}
+
+/* 404 是线索页（L4），排版按正文来，不居中。
+   注意要带 body.page-center 前缀，否则被首页那条 text-align:center 盖掉。 */
+body.page-center .wf-card-404{max-width:660px;text-align:left;
+  padding:clamp(28px,4vw,46px) clamp(24px,4vw,48px)}
+.wf-card-404 .wf-h1{font-size:clamp(22px,3vw,30px)}
+.wf-card-404 p{margin:0 0 14px;font-size:14.5px;line-height:1.8;color:rgba(226,232,240,.8)}
+.wf-card-404 .wf-nav{margin-top:24px}
+.wf-card-404 a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:3px}
+
+/* ---------- 案卷页共用件（M1） ---------- */
+.wf-crumb{margin:0 0 14px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:rgba(226,232,240,.34)}
+.wf-crumb a{color:inherit;text-decoration:none}
+.wf-crumb a:hover{color:var(--sky)}
+.wf-nav{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;padding-top:16px;
+  border-top:1px solid var(--line);font-size:13.5px}
+.wf-quote{margin:6px 0 14px;font-size:14.5px;line-height:1.8;color:rgba(226,232,240,.86);
+  padding-left:14px;border-left:2px solid rgba(125,211,252,.42)}
+
+/* 文件预览：伪造"网页里打开的文件"，不用图片 */
+.wf-file{margin:18px 0;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:rgba(0,0,0,.32)}
+.wf-file-head{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;padding:10px 14px;
+  font-size:11.5px;letter-spacing:.08em;color:var(--dim);
+  background:rgba(255,255,255,.045);border-bottom:1px solid var(--line)}
+.wf-file-head b{color:rgba(226,232,240,.9);font-weight:600;letter-spacing:.02em}
+.wf-file-head span{margin-left:auto;font-variant-numeric:tabular-nums}
+.wf-file-body{margin:0;padding:14px 16px;white-space:pre-wrap;word-break:break-word;
+  font:13px/1.85 ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;
+  color:rgba(226,232,240,.84)}
+.wf-file-body em{font-style:normal;color:#fca5a5;background:rgba(252,165,165,.1);
+  box-shadow:inset 0 -1px 0 rgba(252,165,165,.5)}
+.wf-file-body .k{color:var(--sky)}
+
+/* 邮件归档卡 */
+.wf-mail{position:relative;margin:16px 0;padding:16px 18px;border-radius:18px;
+  border:1px solid var(--line);background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015))}
+.wf-mail-sub{margin:0 0 10px;font-size:15.5px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.wf-mail-from{margin:0 0 4px;font-size:12px;letter-spacing:.06em;color:var(--dim);
+  font-variant-numeric:tabular-nums}
+.wf-mail p{margin:0 0 10px}
+.wf-mail p:last-child{margin-bottom:0}
+.wf-mail.yun-held{border-color:rgba(167,139,250,.45)}
+.wf-mail.yun-held::after{content:"已归档";position:absolute;top:12px;right:14px;
+  font-size:10.5px;letter-spacing:.14em;color:var(--violet)}
+
+/* 现场照片：纯 CSS 伪造，零素材零版权（R6） */
+.wf-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:14px;margin:12px 0 6px}
+.wf-photo{position:relative;aspect-ratio:4/3;margin:0;border-radius:16px;overflow:hidden;
+  border:1px solid var(--line);background:#0a0d16}
+.wf-photo figcaption{position:absolute;left:0;right:0;bottom:0;padding:9px 11px;
+  font-size:11.5px;letter-spacing:.04em;color:rgba(226,232,240,.8);
+  background:linear-gradient(to top,rgba(0,0,0,.82),transparent)}
+.wf-photo i{position:absolute;display:block}
+/* 阳台上的手环包装盒（撕开的封膜） */
+.wf-photo.box{background:linear-gradient(170deg,#141824,#0a0c13 62%)}
+.wf-photo.box .b1{left:16%;top:34%;width:52%;height:40%;border-radius:6px;
+  background:linear-gradient(150deg,#eef2f7,#c6cddb 70%);box-shadow:0 10px 26px rgba(0,0,0,.6)}
+.wf-photo.box .b2{left:20%;top:30%;width:34%;height:9%;transform:rotate(-9deg);
+  background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.06));
+  border-radius:3px}
+.wf-photo.box .b3{left:52%;top:52%;width:22%;height:16%;border-radius:50%;
+  border:3px solid rgba(125,211,252,.7);background:rgba(125,211,252,.1)}
+/* 亮着的阳台灯（楼勇 23:20 看到的就是这个） */
+.wf-photo.lamp{background:linear-gradient(180deg,#070912,#0d1220 70%)}
+.wf-photo.lamp .l1{left:12%;top:14%;width:76%;height:56%;border-radius:10px;
+  background:radial-gradient(60% 70% at 50% 45%,rgba(255,231,168,.92),rgba(255,196,84,.22) 58%,transparent 76%)}
+.wf-photo.lamp .l2{left:8%;top:70%;width:84%;height:16%;
+  background:linear-gradient(180deg,rgba(255,214,120,.16),transparent)}
+.wf-photo.lamp .l3{left:30%;top:20%;width:3px;height:52%;background:rgba(255,255,255,.35)}
+/* 窗台那枚金属扣（T-05，冗余线索） */
+.wf-photo.clip{background:linear-gradient(165deg,#101623,#0a0d15 68%)}
+.wf-photo.clip .c1{left:10%;top:58%;width:80%;height:10%;
+  background:linear-gradient(90deg,#2b3346,#3b4560 50%,#232a3a);border-radius:3px}
+.wf-photo.clip .c2{left:44%;top:44%;width:14%;height:22%;border-radius:46%;
+  background:linear-gradient(140deg,#f6f8fb,#98a3b8 55%,#5c6779);
+  box-shadow:0 4px 12px rgba(0,0,0,.65)}
+.wf-photo.clip .c3{left:46%;top:40%;width:10%;height:8%;border-radius:50%;
+  border:2px solid #cbd5e1;background:transparent}
+
+
+/* ---------- 文档页骨架（.page-doc） ---------- */
+body.page-doc{padding:clamp(16px,3.5vw,40px)}
+body.page-doc .wf-bg{filter:blur(96px) saturate(130%);opacity:.5}
+
+.wf-doc{max-width:900px;margin:0 auto}
+.wf-doc .wf-card{padding:clamp(26px,4vw,52px) clamp(20px,4vw,54px);text-align:left}
+
+.wf-kicker{margin:0 0 6px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+  color:rgba(125,211,252,.75)}
+.wf-h1{margin:0 0 4px;font-size:clamp(26px,3.6vw,38px);font-weight:600;letter-spacing:-.02em}
+.wf-meta{margin:0 0 26px;font-size:13px;letter-spacing:.06em;color:var(--dim)}
+.wf-h2{margin:34px 0 10px;font-size:15px;font-weight:600;letter-spacing:.1em;
+  color:rgba(226,232,240,.85)}
+.wf-doc p{margin:0 0 14px;font-size:15px;line-height:1.75;color:rgba(226,232,240,.82)}
+.wf-doc a{color:var(--sky);text-decoration-thickness:1px;text-underline-offset:3px}
+.wf-note{margin:20px 0 0;padding:14px 16px;border-radius:14px;font-size:13.5px;line-height:1.7;
+  background:rgba(255,255,255,.05);border:1px solid var(--line);color:var(--dim)}
+
+/* 同步日志这类"界面截图"用表格，不用图片 */
+.wf-log{width:100%;border-collapse:collapse;margin:6px 0 14px;
+  font-size:13.5px;font-variant-numeric:tabular-nums}
+.wf-log th,.wf-log td{padding:9px 10px;text-align:left;white-space:nowrap;
+  border-bottom:1px solid rgba(255,255,255,.08)}
+.wf-log th{font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;
+  color:rgba(226,232,240,.45)}
+.wf-log td{color:rgba(226,232,240,.78)}
+.wf-log td.wrap{white-space:normal;word-break:break-all}
+.wf-log tr.is-key td{color:#fff;background:rgba(167,139,250,.12)}
+.wf-log tr.is-key td:first-child{box-shadow:inset 2px 0 0 var(--violet)}
+
+/* ---------- 机制层（由 engine.js 驱动，勿手改类名） ---------- */
+
+/* 证据：点击即归档。用 button + aria-pressed，键盘可达，不靠颜色单独表意 */
+.wf-clue{display:inline-flex;align-items:center;gap:9px;margin:4px 6px 4px 0;
+  padding:9px 15px;border-radius:999px;font:inherit;font-size:13.5px;letter-spacing:.03em;
+  color:var(--ink);cursor:pointer;
+  background:rgba(125,211,252,.09);border:1px solid rgba(125,211,252,.34);
+  transition:background .2s,border-color .2s,transform .12s}
+.wf-clue:hover{background:rgba(125,211,252,.17)}
+.wf-clue:active{transform:scale(.97)}
+.wf-clue[aria-pressed="true"]{background:rgba(167,139,250,.2);
+  border-color:rgba(167,139,250,.62)}
+.wf-clue[aria-pressed="true"]::before{content:"已归档 "}
+.wf-clue::before{content:"○ ";color:rgba(226,232,240,.55)}
+.wf-clue[aria-pressed="true"]::before{content:"✓ ";color:var(--violet)}
+
+/* 未解锁的链接：保留可见但禁用，并给一句文字说明（看不见会让人以为已经穷尽本页） */
+a[data-require]{position:relative}
+a.yun-locked{color:rgba(226,232,240,.42);text-decoration-style:dotted;cursor:not-allowed}
+a.yun-locked:hover{color:rgba(226,232,240,.5)}
+.yun-lock{display:block;margin:4px 0 10px;padding-left:12px;
+  border-left:2px solid rgba(255,255,255,.14);
+  font-size:12.5px;letter-spacing:.04em;color:rgba(226,232,240,.5);
+  transition:color .25s,border-color .25s}
+/* 点了锁住的链接时闪一下这条说明，让"为什么走不动"有回应（文字本身就是答案，不只靠颜色） */
+.yun-lock.yun-flash{color:var(--ink);border-left-color:var(--violet)}
+
+/* 口令门 */
+.wf-gate{margin:16px 0}
+.wf-gate label{display:block;margin-bottom:8px;font-size:13px;letter-spacing:.06em;
+  color:var(--dim)}
+.wf-gate-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.wf-gate input{min-width:200px;padding:11px 14px;border-radius:12px;font:inherit;font-size:15px;
+  color:var(--ink);background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.16);
+  letter-spacing:.08em}
+.wf-gate input:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.wf-gate button{padding:11px 18px;border-radius:12px;font:inherit;font-size:14px;cursor:pointer;
+  color:var(--ink);background:rgba(125,211,252,.14);border:1px solid rgba(125,211,252,.4)}
+.wf-gate-msg{margin:10px 0 0;font-size:13.5px;min-height:1.4em;color:var(--dim)}
+.wf-gate-msg.is-ok{color:var(--sky)}
+.wf-gate-msg.is-no{color:#fca5a5}
+
+/* 右下角状态条。首页不带 data-hud，所以看不到这东西 */
+.yun-hud{position:fixed;right:16px;bottom:16px;z-index:9;display:flex;gap:8px;align-items:center;
+  padding:9px 12px;border-radius:14px;font-size:12.5px;letter-spacing:.05em;
+  color:var(--dim);background:rgba(5,6,11,.62);border:1px solid var(--line);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.yun-hud b{color:var(--ink);font-weight:600}
+.yun-hud button{padding:5px 9px;border-radius:9px;font:inherit;font-size:12px;cursor:pointer;
+  color:var(--dim);background:rgba(255,255,255,.06);border:1px solid var(--line)}
+.yun-hud button:hover{color:var(--ink);background:rgba(255,255,255,.12)}
+.yun-hud.is-nostorage{border-color:rgba(252,165,165,.5);color:#fca5a5}
+
+@media (max-width:560px){
+  body{padding:18px}
+  .wf-log th,.wf-log td{padding:8px 7px;font-size:12.5px}
+  .yun-hud{right:10px;bottom:10px;left:10px;justify-content:center}
+}
+
+/* ---------- 触屏命中区（M1 验收 ④） ----------
+   44px 这条跟屏宽无关——手机横屏和 10 寸平板照样是手指点的，所以按 hover 能力分档，
+   不塞进上面那条 560px。桌面端一处不动，避免把按钮撑成砖。
+   正文段落里的行内链接不在此列（撕开排版）；卷一每页"往下查"那两条是前进主路径，
+   所以给它们单独一个 .wf-next 类，让链接在触屏下变成块级——窄屏上自然换行成两行。 */
+@media (hover:none){
+  .wf-clue{min-height:44px;padding:12px 18px}
+  .wf-nav a,.wf-next a{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;
+    vertical-align:middle}
+  .wf-share-row{padding:15px 14px}
+  .wf-gate input,.wf-gate button{min-height:44px}
+  .yun-hud button{min-height:44px;padding:0 14px}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

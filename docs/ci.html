@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>构建号规则 · yun 帮助</title>
+<meta name="description" content="yun Pipeline 的构建编号规则、触发窗口与 nightly 校验任务说明。">
+<meta name="theme-color" content="#05060b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2305060b'/%3E%3Cpath d='M11 21.5h11.2a4 4 0 0 0 .5-7.96A6.2 6.2 0 0 0 11.4 12 4.75 4.75 0 0 0 11 21.5Z' fill='%23a78bfa'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/theme.css">
+<script defer src="../assets/engine.js"></script>
+</head>
+
+<!-- 说明：完整流水线日志不在正文里（太长），浏览器控制台会打印最近 12 次构建。
+     习惯翻控制台的人在这里能多拿到一份对账数据。 -->
+
+<body class="page-doc" data-hud="on" data-page="docs-ci" data-spotlight>
+
+<div class="wf-bg" aria-hidden="true"><i class="i1"></i><i class="i2"></i><i class="i3"></i></div>
+<div class="wf-spot" aria-hidden="true"></div>
+<div class="wf-grain" aria-hidden="true"></div>
+
+<main class="wf-top wf-doc">
+  <section class="wf-card">
+
+    <p class="wf-crumb"><a href="../index.html">yun</a> / 帮助 / <span>yun Pipeline</span></p>
+
+    <p class="wf-kicker">帮助文档 · 流水线</p>
+    <h1 class="wf-h1">构建号是怎么编的</h1>
+    <p class="wf-meta">yun Pipeline 2.8 · 文档更新于 2026-10-08</p>
+
+    <p>一个构建号长这样：<code>1115-0021</code>。前半是日期，后半是时刻——
+       仅此而已，它不是自增计数，也不含任何队列信息。</p>
+
+    <h2 class="wf-h2">编号规则</h2>
+    <div class="wf-file">
+      <div class="wf-file-head"><b>BUILD_ID</b><span>string · 触发时刻决定</span></div>
+      <div class="wf-file-body">格式     MMDD-序号
+序号     任务<span class="k">实际开始执行</span>那一刻的 HHMM（站点本地时区 UTC+8）
+示例     1115-0021  →  11 月 15 日 00:21 开始执行的那次构建
+长度     序号固定四位，零点开头的时刻会保留前导零</div>
+    </div>
+
+    <p>因为序号取自实际起跑时刻，而起跑时刻要等上游作业让路，所以同一号段的
+       序号<strong>事先无法预知</strong>：nightly 校验任务的调度入口是 00:05，
+       但它必须等云盘侧的归档作业跑完才能起，历史上它落在
+       <code>0014</code> 到 <code>0052</code> 之间，没有规律。</p>
+
+    <table class="wf-log">
+      <thead>
+        <tr><th>构建号</th><th>任务</th><th>结果</th><th>耗时</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>1114-1729</td><td>sample-set:diff</td><td>passed</td><td>1m04s</td></tr>
+        <tr><td>1114-2047</td><td>docs:rebuild</td><td>passed</td><td>52s</td></tr>
+        <tr class="is-key"><td>1115-0021</td><td>nightly:verify</td><td>passed</td><td>2m57s</td></tr>
+        <tr><td>1115-0805</td><td>docs:rebuild</td><td>failed</td><td>19s</td></tr>
+      </tbody>
+    </table>
+    <p>11 月 15 日之后这个项目的流水线全部暂停——应调查机关要求冻结，
+       所以 <code>1115-0021</code> 是这个账号最后一次成功跑完的构建。</p>
+
+    <button class="wf-clue" data-clue="T-10">归档：1115-0021 这个号只可能在 00:21 之后被任何人知道</button>
+
+    <div class="wf-note">
+      要点只有一句：<strong>构建号里嵌着它自己的诞生时刻</strong>。
+      一份声称在 00:21 之前写成的文档，如果引用了 <code>1115-0021</code>，
+      那它引用的就不是一个"预测值"（没人预测得准），而是它写的时候这个号已经存在了。
+    </div>
+
+    <h2 class="wf-h2">nightly:verify 是什么</h2>
+    <p>宋晚（sw）给这个共享目录配了一个每晚安全量校验的任务：把当天所有
+       文件的哈希重算一遍，与云端记录比对，输出一份核对笔记。她的习惯是把
+       核对结果随手写进当天的笔记里，写完就同步。这个任务从 10 月中旬起
+       再也没有人为干预过。</p>
+
+    <div class="wf-nav">
+      <a href="version.html">版本与时间戳 →</a>
+      <a href="../chapters/c1-02.html" data-require="T-03" data-lockhint="先在同步日志里归档 23:52 那条记录">那个目录的版本快照</a>
+      <a href="../index.html">回到分享目录</a>
+    </div>
+
+  </section>
+</main>
+
+<script>
+/* L5 教学位：完整流水日志只在这里，正文不占篇幅 */
+(function () {
+  var log = [
+    { id: '1115-0021', start: '00:21', result: 'passed', note: '该账号最后一次成功构建' },
+    { id: '1114-0041', start: '00:41', result: 'passed' },
+    { id: '1113-0014', start: '00:14', result: 'passed' },
+    { id: '1112-0052', start: '00:52', result: 'passed' },
+    { id: '1111-0044', start: '00:44', result: 'passed' },
+    { id: '1110-0051', start: '00:51', result: 'skipped' }
+  ];
+  console.log('[yun pipeline] nightly 实际起跑时刻（每次都不同，事先猜不到）：');
+  if (console.table) console.table(log); else log.forEach(function (r) { console.log(' ', r.id, r.start, r.result); });
+})();
+</script>
+
+</body>
+</html>
